@@ -54,8 +54,12 @@ const insertManyDocs = async () => {
           isActive: true
         });
 
-        const results = await MovieModel.insertMany([m1, m2, m3, m4, m5])
+        const results = await MovieModel.find(); //Getting docs.
+        results.forEach((movie) => {
+          console.log(movie.name)
+        })
         console.log(results)
+        
 
     } catch (error) {
         console.log(error)
